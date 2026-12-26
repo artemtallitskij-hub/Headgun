@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Head Gun</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="hud"><div id="rec"></div><div id="blood"></div><div id="cross"></div><div id="body"></div><div id="stat"></div></div>
+<div id="touch">
+ <div id="stick"><div id="knob"></div></div>
+ <button data-hold="KeyQ" style="left:4%;top:14%">⟲ накл.</button>
+ <button data-hold="KeyE" style="right:4%;top:14%">накл. ⟳</button>
+ <button data-hold="Fire" style="right:4%;bottom:42%">огонь</button>
+ <button data-tap="Space" style="right:4%;bottom:22%">прыжок</button>
+ <button data-tap="KeyC" style="right:22%;bottom:10%">присесть</button>
+ <button data-tap="KeyZ" style="right:4%;bottom:5%">лечь</button>
+
+ <button data-hold="Aim" style="right:22%;bottom:42%">прицел</button>
+ <button data-tap="KeyR" style="right:22%;bottom:26%">заряд</button>
+ <button data-tap="KeyM" style="left:36%;top:14%">тело</button>
+ <button data-tap="KeyE" style="right:40%;bottom:14%">тащить</button>
+ <button data-hold="KeyF" style="left:36%;top:30%">рот</button>
+ <button data-tap="KeyV" style="left:20%;bottom:45%">рэгдолл</button>
+</div>
+<div id="start"><h1>Head Gun</h1><p>WASD — ходьба, Shift — бег, Q/E — наклон, C — присесть, Z — лечь, пробел — прыжок, ЛКМ — огонь, ПКМ — прицел, R — перезарядка, 1–7 — инвентарь (6 — кулаки, 7 — дробовик), M — экран тела, F — зажать рот, E — тащить, G/B/H — взять жгут/бинт/аптечку (держи огонь), зажать колесо — рука для перезарядки. V или разбег и прыжок — рэгдолл. Бег + Z — подкат.<br>На телефоне: джойстик слева (до упора вперёд — бег), обзор — пальцем справа.</p><b>Нажми, чтобы начать</b></div>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/errors.js?v=50"></script><script>
+let MODE=null,TEAM='red';
+const isBot=()=>MODE==='bots'||MODE==='war';
+(()=>{
+const m=document.createElement('div');m.id='menu';
+const card=(g,t,d)=>`<div class="card" data-go="${g}"><b>${t}</b>${d}</div>`;
+const show=html=>{m.innerHTML=html;m.appendChild(cfgBtn);m.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.go;
+ if(g==='play')show('<h2>ВЫБЕРИ РЕЖИМ</h2><div class="cards">'+card('war','ВОЙНА','окопы: захвати точку, одна жизнь')+card('bots','БОТЫ','бэкрумс')+card('sand','ПЕСОЧНИЦА','пустая карта и спавн')+card('test','ПОЛИГОН','манекены, спавн, выбор карты')+'</div><a data-go="back">← назад</a>');
+ else if(g==='back')main();else if(g==='net'){m.remove();War.net(main);}else{War.cfg={total:60,mark:20,friends:[]};m.remove();goMode(g);document.getElementById('start').style.display='flex';}});};
+const main=()=>{show('<h1>HEAD GUN</h1><a data-go="play">ИГРАТЬ</a><br><a data-go="net">СЕТЕВАЯ ИГРА</a>');document.body.appendChild(m);};
+addEventListener('load',()=>{main();
+ const a=document.createElement('a');a.textContent='← в главное меню';a.style.cssText='margin-top:20px;text-decoration:underline';a.onclick=e=>{e.stopPropagation();goMode(null);};document.getElementById('start').appendChild(a);
+ const go=goMode;window.goMode=g=>{Input.active=false;Input.keys={};document.exitPointerLock?.();go(g);if(g===null)main();else document.getElementById('start').style.display='flex';};});
+})();
+</script><script src="js/sound.js?v=50"></script><script src="js/ragdoll.js?v=50"></script><script src="js/body.js?v=50"></script><script src="js/controls.js?v=50"></script><script src="js/skin.js?v=50"></script><script src="js/props.js?v=50"></script><script src="js/world.js?v=50"></script><script src="js/player.js?v=50"></script><script src="js/arms.js?v=50"></script><script src="js/combat.js?v=50"></script><script src="js/reload.js?v=50"></script><script src="js/brain.js?v=50"></script><script src="js/bots.js?v=50"></script><script src="js/botguns.js?v=50"></script><script src="js/health.js?v=50"></script><script src="js/life.js?v=50"></script><script src="js/medic.js?v=50"></script><script src="js/gore.js?v=50"></script><script src="js/real.js?v=50"></script><script src="js/blood.js?v=50"></script><script src="js/collide.js?v=50"></script><script src="js/slice.js?v=50"></script><script src="js/spas.js?v=50"></script><script src="js/war.js?v=50"></script><script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="js/net.js?v=50"></script><script src="js/main.js?v=50"></script>
+</body></html>
